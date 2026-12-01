@@ -26,7 +26,6 @@ import newton
 import newton.examples
 from newton.examples.multiphysics.usb_hub import CABLE_DENSITY, CABLE_YOUNGS_MODULUS, add_usb_hub
 from newton.examples.multiphysics.usb_hub_arm import PickupController, add_franka
-from newton.examples.multiphysics.usb_hub_contacts import create_hub_collision_pipeline
 from newton.solvers import SolverMuJoCo, SolverVBD
 
 
@@ -122,8 +121,8 @@ class Example:
                         mass_scale=1.0,
                         mode="lagged",
                         proxy_relaxation=0.5,
-                        collision_pipeline=lambda model: create_hub_collision_pipeline(
-                            model, self.hub.seam_body, contact_matching="latest"
+                        collision_pipeline=lambda model: newton.CollisionPipeline(
+                            model, broad_phase="explicit", soft_contact_gap=0.002, contact_matching="latest"
                         ),
                         collide_interval=1,
                     )
